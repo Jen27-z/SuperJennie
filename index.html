@@ -24,13 +24,49 @@
   @import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap');
   *{box-sizing:border-box;}
   html,body{
-    margin:0; padding:0; height:100%;
+    margin:0; 
+    padding:0; 
+    height:100%;
     background:radial-gradient(ellipse at 50% 0%, #3a2570 0%, #120a2b 70%);
     font-family:var(--font-body);
-    display:flex; align-items:center; justify-content:center;
+    display:flex; 
+    align-items:center; 
+    justify-content:center;
     overflow:hidden;
     color:var(--text);
-  }
+}
+
+
+/* Mobile Game Controls */
+#touchControls{
+  position:absolute;
+  bottom:20px;
+  left:0;
+  right:0;
+  display:flex;
+  justify-content:center;
+  gap:20px;
+  pointer-events:none;
+  z-index:20;
+}
+
+#touchControls button{
+  width:65px;
+  height:65px;
+  border-radius:50%;
+  background:rgba(255,93,143,0.85);
+  color:white;
+  font-size:28px;
+  border:3px solid white;
+  pointer-events:auto;
+  box-shadow:0 5px 0 #b8365e;
+}
+
+#touchControls button:active{
+  transform:scale(0.9);
+}
+
+  
   #wrap{
     display:flex; flex-direction:column; align-items:center;
     gap:10px;
@@ -44,13 +80,19 @@
     color:var(--text);
     text-shadow:0 3px 0 rgba(0,0,0,0.35);
   }
-  h1 span{color:var(--accent2);}
-  #stage{
-    position:relative;
-    border-radius:14px;
-    overflow:hidden;
-    box-shadow:0 0 0 4px var(--panel-edge), 0 0 0 8px var(--panel), 0 20px 40px rgba(0,0,0,0.5);
-  }
+h1 span{
+  color:var(--accent2);
+}
+
+#stage{
+  position:relative;
+  overflow:hidden;
+  border-radius:14px;
+  box-shadow:
+    0 0 0 4px var(--panel-edge),
+    0 0 0 8px var(--panel),
+    0 20px 40px rgba(0,0,0,0.5);
+}
   canvas{
     display:block;
     background:linear-gradient(var(--sky-top), var(--sky-bottom));
@@ -127,6 +169,11 @@
       <p id="overlayText">Guide Nova across the floating isles, grab every star, and stomp the grumps blocking her path. Reach the flag to win!</p>
       <button id="overlayBtn">Start Adventure</button>
     </div>
+    <div id="touchControls">
+  <button id="leftBtn">◀</button>
+  <button id="jumpBtn">▲</button>
+  <button id="rightBtn">▶</button>
+</div>
   </div>
   <div id="controls"><b>&#8592; &#8594;</b> or <b>A / D</b> move &nbsp;&middot;&nbsp; <b>Space</b> / <b>&#8593;</b> / <b>W</b> jump (tap edge to wall-hop off enemies)</div>
 </div>
