@@ -117,7 +117,7 @@ h1 span{
   .star{color:var(--coin);}
   #overlay{
     position:absolute; inset:0;
-    display:none;
+    display:flex;
     align-items:center; justify-content:center;
     flex-direction:column;
     gap:14px;
@@ -239,21 +239,25 @@ h1 span{
   const player = {
     x:60, y:groundY-50, w:34, h:46,
     vx:0, vy:0, onGround:false, facing:1,
-    alive:true, invuln:0, animT:0, running:false
+    alive:true,
+invuln:0,
+animT:0,
+running:false,
+onGround:true
   };
 
   let camX = 0;
   let score = 0;
   let lives = 3;
-  let gameState = 'ready'; // ready, playing, dead, win
+let gameState = 'playing'; // ready, playing, dead, win
   const keys = {};
 
-  window.addEventListener('keydown', e=>{
+  document.addEventListener('keydown', e=>{
     if(['ArrowLeft','ArrowRight','ArrowUp',' ','w','a','d','W','A','D'].includes(e.key)) e.preventDefault();
     keys[e.key]=true;
     if(gameState!=='playing' && (e.key===' '||e.key==='Enter')) startGame();
   });
-  window.addEventListener('keyup', e=>{ keys[e.key]=false; });
+ document.addEventListener('keyup', e=>{ keys[e.key]=false; });
 
   const overlay = document.getElementById('overlay');
   const overlayTitle = document.getElementById('overlayTitle');
@@ -301,7 +305,61 @@ h1 span{
     overlayText.textContent='Stars collected: '+score+'. The sky isles bow to their new champion.';
     overlayBtn.textContent='Play Again';
   }
+// ---------- Mobile Controls ----------
 
+document.getElementById("leftBtn").addEventListener("touchstart", ()=>{
+  keys["ArrowLeft"] = true;
+});
+
+document.getElementById("leftBtn").addEventListener("touchend", ()=>{
+  keys["ArrowLeft"] = false;
+});
+
+
+document.getElementById("rightBtn").addEventListener("touchstart", ()=>{
+  keys["ArrowRight"] = true;
+});
+
+document.getElementById("rightBtn").addEventListener("touchend", ()=>{
+  keys["ArrowRight"] = false;
+});
+
+
+document.getElementById("jumpBtn").addEventListener("touchstart", ()=>{
+  keys["ArrowUp"] = true;
+});
+
+document.getElementById("jumpBtn").addEventListener("touchend", ()=>{
+  keys["ArrowUp"] = false;
+});
+
+
+// Mouse support for testing on PC
+document.getElementById("leftBtn").onmousedown = ()=>{
+ keys["ArrowLeft"]=true;
+};
+
+document.getElementById("leftBtn").onmouseup = ()=>{
+ keys["ArrowLeft"]=false;
+};
+
+
+document.getElementById("rightBtn").onmousedown = ()=>{
+ keys["ArrowRight"]=true;
+};
+
+document.getElementById("rightBtn").onmouseup = ()=>{
+ keys["ArrowRight"]=false;
+};
+
+
+document.getElementById("jumpBtn").onmousedown = ()=>{
+ keys["ArrowUp"]=true;
+};
+
+document.getElementById("jumpBtn").onmouseup = ()=>{
+ keys["ArrowUp"]=false;
+};
   // ---------- Physics helpers ----------
   function rectsOverlap(a,b){
     return a.x < b.x+b.w && a.x+a.w > b.x && a.y < b.y+b.h && a.y+a.h > b.y;
@@ -631,9 +689,13 @@ h1 span{
     requestAnimationFrame(loop);
   }
 
-  // idle preview animation before start
-  draw();
-  loop();
+// Start game automatically
+resetLevel();
+gameState = "playing";
+overlay.style.display = "none";
+
+draw();
+loop();
 })();
 </script>
 </body>
